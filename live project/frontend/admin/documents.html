@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>University documents — CampusCompass</title><link rel="stylesheet" href="../assets/css/global.css"><link rel="stylesheet" href="../assets/css/chatbot.css"></head>
+<body data-page="admin-documents">
+  <nav class="nav"><div class="wrap nav"><a class="brand" href="dashboard.html">Campus<b>Compass</b> Admin</a><button id="logout" class="button alt" type="button">Log out</button></div></nav>
+  <main class="page wrap"><p><a class="text-link" href="dashboard.html">← Admin overview</a></p><h1>Document knowledge</h1><p class="notice">Text-based PDFs only. Answers quote relevant extracted text and show the source filename. Scanned PDFs need OCR and are not processed. Do not upload sensitive student records.</p>
+    <div class="two"><section class="card"><h2>Upload PDF</h2><form id="document-form" class="form"><label>Assistant<select id="document-assistant" name="assistant_slug" required></select></label><label>PDF file<input name="document" type="file" accept="application/pdf,.pdf" required></label><button class="button button-primary">Upload and extract text</button></form></section><section><h2>Uploaded documents</h2><div id="documents" class="grid"><div class="empty">Loading documents…</div></div></section></div>
+  </main><script type="module" src="../assets/js/admin.js"></script>
+</body></html>

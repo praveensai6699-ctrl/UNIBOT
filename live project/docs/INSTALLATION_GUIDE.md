@@ -1,0 +1,3 @@
+# Installation guide
+
+Supported Python: 3.10+. Follow the root README startup commands. The FAQ search, chatbot, and contact form use the Flask API at `http://127.0.0.1:5000`; start both servers for a complete demonstration. The contact form saves requests locally and does not send email. Copy `backend/.env.example` to `backend/.env` to configure production values; the local defaults are suitable only for development. To reset development data, stop the backend, delete only `backend/instance/student_support.db`, then restart. This removes all local accounts, conversations, and support requests.

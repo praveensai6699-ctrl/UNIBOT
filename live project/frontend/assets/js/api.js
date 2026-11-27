@@ -1,0 +1,5 @@
+import {API_BASE} from './config.js';
+let csrfToken='';
+export async function csrf(){const data=await request('/csrf',{method:'GET'},false);csrfToken=data.token;return csrfToken}
+export async function request(path, options={}, needsCsrf=true){if(needsCsrf&&!csrfToken)await csrf();const isForm=options.body instanceof FormData;const headers={...(isForm?{}:{'Content-Type':'application/json'}),...(needsCsrf?{'X-CSRF-Token':csrfToken}:{}),...(options.headers||{})};const response=await fetch(API_BASE+path,{credentials:'include',...options,headers});const payload=await response.json().catch(()=>({success:false,error:'Unexpected server response.'}));if(!response.ok||!payload.success)throw new Error(payload.error||'Request failed.');return payload.data}
+export const api={get:(p)=>request(p,{method:'GET'},false),post:(p,d)=>request(p,{method:'POST',body:JSON.stringify(d)}),upload:(p,form)=>request(p,{method:'POST',body:form}),put:(p,d)=>request(p,{method:'PUT',body:JSON.stringify(d)}),del:(p)=>request(p,{method:'DELETE'})};

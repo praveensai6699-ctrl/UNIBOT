@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student assistant — CampusCompass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/chatbot.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Student navigation">
+      <a class="brand" href="dashboard.html"><span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Campus<span class="brand-accent">Compass</span></span></a>
+      <div class="nav-links nav-actions">
+        <a href="dashboard.html">Dashboard</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme">◐</button>
+        <button id="logout" class="button button-quiet" type="button">Log out</button>
+      </div>
+    </nav>
+  </header>
+  <main class="app-layout">
+    <aside class="sidebar" aria-label="Assistant navigation">
+      <button id="new-chat" class="button button-primary" type="button"><span aria-hidden="true">＋</span> New conversation</button>
+      <a href="dashboard.html"><span aria-hidden="true">⌂</span> Dashboard</a>
+      <a class="active" href="chatbot.html"><span aria-hidden="true">✦</span> Ask assistant</a>
+      <a href="chat-history.html"><span aria-hidden="true">◷</span> Chat history</a>
+      <div class="sidebar-label">Recent chats</div>
+      <div id="history-list" class="dashboard-list"><div class="empty">Loading history…</div></div>
+      <div class="sidebar-label">Support topics</div>
+      <div id="category-list"><div class="empty">Loading topics…</div></div>
+      <div class="sidebar-note"><strong>Sample knowledge base</strong>Responses are not official policy. Confirm important details with your college.</div>
+    </aside>
+    <section class="chat" aria-labelledby="chat-title">
+      <div class="chat-topline">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> <span id="assistant-label">Your student support assistant</span></span>
+        <div class="chat-top-actions"><button id="clear-chat" class="button button-quiet" type="button" disabled>Clear conversation</button></div>
+      </div>
+      <h1 id="chat-title">What can I help you with?</h1>
+      <div class="notice">Answers use the local demo knowledge base and any relevant uploaded text documents. This is not a live AI service or verified university policy.</div>
+      <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions text"><div class="empty">Loading your conversation…</div></div>
+      <div class="composer-wrap">
+        <div id="suggestions" class="suggestions" aria-label="Suggested questions"></div>
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="question">Ask a student support question</label>
+          <textarea id="question" maxlength="1000" rows="1" placeholder="Ask about classes, exams, fees, campus life…" required></textarea>
+          <label class="sr-only" for="language">Response language</label>
+          <select id="language" aria-label="Response language"><option value="auto">Auto</option><option value="en">English</option><option value="hi">Hindi</option><option value="te">Telugu</option></select>
+          <button id="voice-input" class="button button-quiet" type="button" aria-label="Use voice input" title="Use voice input">🎙</button>
+          <button class="button button-primary" type="submit">Send <span aria-hidden="true">↑</span></button>
+        </form>
+        <p id="voice-status" class="composer-hint" aria-live="polite">Press Enter to send · Shift + Enter for a new line. Voice input depends on browser support.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="../assets/js/chatbot.js"></script>
+</body>
+</html>

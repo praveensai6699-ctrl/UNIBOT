@@ -1,0 +1,3 @@
+# AI chatbot workflow
+
+When knowledge-base content changes, the service rebuilds an in-memory TF-IDF index from active example questions and stores entry IDs rather than detached ORM objects. A user message is normalized, transformed with the same n-gram vectorizer, then scored with cosine similarity. A configurable `NLP_THRESHOLD` determines whether the top entry is returned. Scores are matching signals, not probabilities. Below threshold, the assistant gives a safe fallback and advises official support. The default threshold of 0.16 is covered by the included matching and unknown-query tests; tune it against institution-specific evaluation questions before production use.

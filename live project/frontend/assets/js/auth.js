@@ -1,0 +1,2 @@
+import {api} from './api.js';import {toast} from './common.js';
+const form=document.querySelector('form');if(form)form.addEventListener('submit',async event=>{event.preventDefault();const d=Object.fromEntries(new FormData(form));try{const data=await api.post(form.dataset.endpoint,d);location.href=data.user.role==='admin'?'admin/dashboard.html':'student/dashboard.html'}catch(error){toast(error.message)}});
